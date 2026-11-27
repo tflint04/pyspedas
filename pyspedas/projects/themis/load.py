@@ -3,8 +3,7 @@ from pyspedas.utilities.dailynames import dailynames
 from pyspedas.utilities.download import download
 from pyspedas.tplot_tools import time_clip as tclip
 from pyspedas.tplot_tools import cdf_to_tplot
-
-from .config import CONFIG
+from .config import CONFIG, resolve_source
 
 
 def load(trange=['2013-11-5', '2013-11-6'],
@@ -13,8 +12,6 @@ def load(trange=['2013-11-5', '2013-11-6'],
          level='l2',
          datatype=None, # ASK data, ESD (3d L2 ESA)
          stations=None,  # ground mag and ASK data
-         greenland=None,  # also for ground mag data
-         variometer=None, # variometer check and sampling rate
          prefix='',
          suffix='',
          get_support_data=False,
@@ -26,6 +23,7 @@ def load(trange=['2013-11-5', '2013-11-6'],
          no_update=False,
          time_clip=False,
          force_download=False,
+         gmag_group=None,
          version=None,
          ):
     """
@@ -56,7 +54,11 @@ def load(trange=['2013-11-5', '2013-11-6'],
         explicitly versioned filename. EFI, L2 SCM and SLP retain their
         existing fixed v01 paths regardless of this argument.
         Default: None, which uses v02 for L1 ESA and v01 for the other
-        probe instruments. State, ground and SSC file selection is unchanged.
+        probe instruments. For state with no explicit version, ``themis`` layout
+        uses the unversioned current-file link; ``spdf`` layout uses a wildcard
+        and selects the highest available version. An explicit state version
+        requests that exact file, which may be absent from the selected server.
+        Ground and SSC file selection is unchanged.
 
     """
 
@@ -78,8 +80,11 @@ def load(trange=['2013-11-5', '2013-11-6'],
 
     for prb in probe:
 
-        # Remote data directory (CDAWeb for SSC data)
-        remote_data_dir = CONFIG['remote_data_dir']
+        # SSC has its own fixed path convention; other sources select a layout.
+        if instrument in ('ssc', 'ssc_pre'):
+            remote_data_dir = CONFIG['ssc_remote_data_dir']
+        else:
+            remote_data_dir, remote_data_layout = resolve_source()
 
         if instrument == 'ask':
             if stations is None:
@@ -170,7 +175,7 @@ def load(trange=['2013-11-5', '2013-11-6'],
                           + '/%Y/th' + prb + '_' + level + '_' + instrument
                           + '_%Y%m%d_' + file_version + '.cdf')
         elif instrument == 'state':
-            if version is not None or 'spdf' in remote_data_dir:
+            if version is not None or remote_data_layout == 'spdf':
                 # Use a versioned path for explicit requests and for SPDF,
                 # which has no unversioned link. Substitute the version below.
                 pathformat = ('th' + prb + '/' + level + '/' + instrument
@@ -187,39 +192,34 @@ def load(trange=['2013-11-5', '2013-11-6'],
         elif instrument == 'ssc':
             # current/past orbit data from CDAWeb
             pathformat = 'th' + prb + '/ssc/%Y/th' + prb + '_or_ssc' + '_%Y%m01_v??.cdf'
-            remote_data_dir = 'https://cdaweb.gsfc.nasa.gov/pub/data/themis/'
         elif instrument == 'ssc_pre':
             # predicted orbit data from CDAWeb
             pathformat = 'th' + prb + '/ssc_pre/%Y/th' + prb + 'pred_or_ssc' + '_%Y0101_v??.cdf'
-            remote_data_dir = 'https://cdaweb.gsfc.nasa.gov/pub/data/themis/'
         elif instrument == 'gmag':
             if stations is None:
                 logging.error('No stations specified')
                 return
             else:
                 pathformat = []
-                for site, in_greenland, s_variometer in zip(stations, greenland, variometer):
-                    if site == 'idx':
+                for ccode,g_group in zip(stations,gmag_group):
+                    ccode_clean = ccode
+                    if "_" in ccode:
+                        ccode_clean = (ccode.split("_"))[0]
+                    if ccode == 'idx':
                         # THEMIS GMAG index files are only L1
                         pathformat.append('thg/l1/mag/idx/%Y/thg_l1_idx_%Y%m%d_v??.cdf')
-                    elif s_variometer == 1:
-                        pathformat.append('thg/' + level + '/variometers/' + site
-                                          + '/%Y/thg_' + level + '_mag_' + site
+                    elif g_group == "variom":
+                        pathformat.append('thg/' + level + '/variometers/' + ccode_clean
+                                          + '/%Y/thg_' + level + '_mag_' + ccode
                                           + '_%Y%m%d_v??.cdf')
-                    elif s_variometer == 10:
-                        if "_100ms" in site.lower():
-                            site=site.replace("_100ms","")
-                        pathformat.append('thg/' + level + '/variometers/' + site
-                                          + '/%Y/thg_' + level + '_mag_' + site
-                                          + '_100ms_%Y%m%d_v??.cdf')
-                    elif in_greenland:
+                    elif g_group == "greenland":
                         pathformat.append('thg/greenland_gmag/' + level
-                                          + '/' + site + '/%Y/thg_' + level
-                                          + '_mag_' + site + '_%Y%m%d_v??.cdf')
+                                          + '/' + ccode_clean + '/%Y/thg_' + level
+                                          + '_mag_' + ccode + '_%Y%m%d_v??.cdf')
                     else:
-                        pathformat.append('thg/' + level + '/mag/' + site
-                                          + '/%Y/thg_' + level + '_mag_' + site
-                                          + '_%Y%m%d_v??.cdf')
+                        pathformat.append('thg/' + level + '/mag/' + ccode_clean
+                                          + '/%Y/thg_' + level + '_mag_' + ccode
+                                          + '_%Y%m%d_v??.cdf')                        
 
         if not isinstance(pathformat, list):
             pathformat = [pathformat]
@@ -232,7 +232,7 @@ def load(trange=['2013-11-5', '2013-11-6'],
             remote_names = dailynames(file_format=file_format, trange=trange, res=file_resolution)
 
             files = download(remote_file=remote_names,
-                             remote_path=remote_data_dir,
+                             remote_path=remote_data_dir.rstrip('/') + '/',
                              local_path=CONFIG['local_data_dir'],
                              no_download=no_update or CONFIG["no_download"],
                              last_version=version is None and not fixed_version,

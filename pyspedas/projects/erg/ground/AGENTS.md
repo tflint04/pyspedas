@@ -1,6 +1,7 @@
 ---
 related_files:
   - pyspedas/projects/erg/AGENTS.md
+  - pyspedas/projects/erg/config.py
   - pyspedas/projects/erg/__init__.py
   - pyspedas/projects/erg/ground/__init__.py
   - pyspedas/projects/erg/ground/geomag/gmag_isee_fluxgate.py
@@ -17,12 +18,16 @@ related_files:
   - pyspedas/projects/erg/satellite/erg/load.py
   - pyspedas/projects/erg/satellite/erg/get_gatt_ror.py
   - pyspedas/projects/erg/tests/test_erg_ground.py
+  - RULES.md
 maintenance: |
   Update when a ground loader is added or renamed, when a loader's hard-coded site list or
   output naming changes, or when the ground loaders stop sharing the satellite load().
 ---
 
 # ERG-SC ground-based data
+
+Every change here follows `RULES.md` at the repository root. Read it before
+you change code here.
 
 Loaders for ground networks whose data the ERG Science Center serves: magnetometers,
 all-sky imagers, SuperDARN radars, riometers and VLF receivers. There is no ground-specific
@@ -51,8 +56,8 @@ Take `gmag_isee_fluxgate()`:
    with a hard-coded list of station codes; unknown codes are dropped silently. `datatype`
    (time resolution) is handled the same way.
 2. For each site and resolution it builds a template such as
-   `ground/geomag/isee/fluxgate/1min/<site>/%Y/isee_fluxgate_1min_<site>_%Y%m%d_v??.cdf`
-   (hourly files for 64 Hz) and calls `load()` with prefix `isee_fluxgate_` and suffix
+   `geomag/isee/fluxgate/1min/<site>/%Y/isee_fluxgate_1min_<site>_%Y%m%d_v??.cdf`
+   (hourly files for 64 Hz) and calls `load()` with `**resolve_source('ground')`, prefix `isee_fluxgate_` and suffix
    `_<site>`.
 3. It prints the station's PI and rules of the road from the CDF global attributes
    (`pyspedas/projects/erg/satellite/erg/get_gatt_ror.py`).

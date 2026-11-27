@@ -9,6 +9,7 @@
         "pyspedas/analysis/AGENTS.md",
         "pyspedas/cotrans_tools/AGENTS.md",
         "pyspedas/geopack/AGENTS.md",
+        "pyspedas/mth5/AGENTS.md",
         "pyspedas/particles/AGENTS.md",
         "pyspedas/projects/AGENTS.md",
         "pyspedas/tplot_tools/AGENTS.md",
@@ -42,6 +43,10 @@
         },
         {
           "path": "pyspedas/analysis/AGENTS.md",
+          "kind": "agents"
+        },
+        {
+          "path": "pyspedas/mth5/AGENTS.md",
           "kind": "agents"
         },
         {
@@ -129,6 +134,10 @@
           "kind": "file"
         },
         {
+          "path": ".github/workflows/quick_tests_inventory.md",
+          "kind": "file"
+        },
+        {
           "path": ".github/scripts/install_quick_test_dependencies.py",
           "kind": "file"
         },
@@ -162,6 +171,18 @@
         },
         {
           "path": ".agents/map/graph.json",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
+        },
+        {
+          "path": ".agents/skills/deprecation-scan/SKILL.md",
+          "kind": "file"
+        },
+        {
+          "path": ".github/scripts/scan_deprecations.py",
           "kind": "file"
         }
       ]
@@ -247,6 +268,10 @@
         {
           "path": "docs/source/_static",
           "kind": "folder"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -383,6 +408,10 @@
         {
           "path": "pyspedas/config.py",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -457,6 +486,14 @@
           "kind": "file"
         },
         {
+          "path": "pyspedas/cotrans_tools/cartesian2geodeticpolar.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/cotrans_tools/geodetic_correction.py",
+          "kind": "file"
+        },
+        {
           "path": "pyspedas/cotrans_tools/spc2cart.py",
           "kind": "file"
         },
@@ -510,6 +547,10 @@
         },
         {
           "path": "pyspedas/geopack/igrf.py",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -630,6 +671,74 @@
         },
         {
           "path": ".github/workflows/full_coverage.yml",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
+        }
+      ]
+    },
+    {
+      "path": "pyspedas/mth5/AGENTS.md",
+      "parent": "AGENTS.md",
+      "children": [],
+      "header_ok": true,
+      "related_files": [
+        {
+          "path": "AGENTS.md",
+          "kind": "agents"
+        },
+        {
+          "path": "pyspedas/mth5/config.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/mth5/load_fdsn.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/mth5/utilities.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/mth5/__init__.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/mth5/fdsn_data_model.md",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/mth5/examples/dataset_example.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/mth5/examples/load_fdsn_example.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/mth5/examples/readme.md",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/mth5/tests/test_load_fdsn.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/mth5/tests/test_mth5_import.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/mth5/tests/tests.md",
+          "kind": "file"
+        },
+        {
+          "path": "docs/source/mth5.rst",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -762,6 +871,10 @@
         },
         {
           "path": ".github/workflows/full_coverage.yml",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -1035,6 +1148,10 @@
         {
           "path": "pyspedas/tplot_tools/tplot_math/time_clip.py",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -1115,6 +1232,10 @@
         {
           "path": ".github/workflows/quick_tests.yml",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -1183,6 +1304,10 @@
         {
           "path": ".github/workflows/full_coverage.yml",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -1246,6 +1371,10 @@
         },
         {
           "path": ".github/workflows/full_coverage.yml",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -1359,6 +1488,10 @@
         {
           "path": ".github/workflows/full_coverage.yml",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -1467,6 +1600,10 @@
         {
           "path": ".github/workflows/full_coverage.yml",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -1544,6 +1681,10 @@
           "kind": "file"
         },
         {
+          "path": "pyspedas/projects/erg/tests/test_erg_s3.py",
+          "kind": "file"
+        },
+        {
           "path": "pyspedas/projects/erg/tests/test_erg.py",
           "kind": "file"
         },
@@ -1553,6 +1694,14 @@
         },
         {
           "path": "pyspedas/projects/erg/tests/test_erg_cotrans.py",
+          "kind": "file"
+        },
+        {
+          "path": ".github/workflows/full_coverage.yml",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -1566,6 +1715,10 @@
         {
           "path": "pyspedas/projects/erg/AGENTS.md",
           "kind": "agents"
+        },
+        {
+          "path": "pyspedas/projects/erg/config.py",
+          "kind": "file"
         },
         {
           "path": "pyspedas/projects/erg/__init__.py",
@@ -1630,6 +1783,10 @@
         {
           "path": "pyspedas/projects/erg/tests/test_erg_ground.py",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -1645,6 +1802,10 @@
         },
         {
           "path": "pyspedas/projects/erg/__init__.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/projects/erg/config.py",
           "kind": "file"
         },
         {
@@ -1774,6 +1935,10 @@
         {
           "path": "pyspedas/projects/erg/tests/test_erg_mepe.py",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -1817,6 +1982,10 @@
         },
         {
           "path": ".github/workflows/full_coverage.yml",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -1886,6 +2055,10 @@
         {
           "path": ".github/workflows/full_coverage.yml",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -1916,6 +2089,10 @@
           "kind": "file"
         },
         {
+          "path": "pyspedas/projects/goes/add_goes_xray_annotations.py",
+          "kind": "file"
+        },
+        {
           "path": "pyspedas/projects/goes/load_orbit.py",
           "kind": "file"
         },
@@ -1936,7 +2113,15 @@
           "kind": "file"
         },
         {
+          "path": "pyspedas/tplot_tools/MPLPlotter/annotate.py",
+          "kind": "file"
+        },
+        {
           "path": ".github/workflows/full_coverage.yml",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -2010,6 +2195,10 @@
         {
           "path": ".github/workflows/full_coverage.yml",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -2069,6 +2258,10 @@
         },
         {
           "path": ".github/workflows/quick_tests.yml",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -2218,6 +2411,10 @@
         {
           "path": ".github/workflows/full_coverage.yml",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -2264,6 +2461,46 @@
           "kind": "file"
         },
         {
+          "path": "pyspedas/projects/mms/mms_load_data_archive.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/projects/mms/tests/test_mms_sources.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/projects/mms/tests/test_mms_fpi.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/utilities/last_version_per_identity.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/projects/mms/mec_ascii/mms_get_state_data.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/projects/mms/mec_ascii/mms_get_tetrahedron_qf.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/projects/mms/databar_tools/mms_update_fast_intervals.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/projects/mms/databar_tools/mms_update_brst_intervals.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/projects/mms/databar_tools/mms_load_sroi_segments.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/projects/mms/mms_remove_old_files.py",
+          "kind": "file"
+        },
+        {
           "path": "pyspedas/projects/mms/mms_login_lasp.py",
           "kind": "file"
         },
@@ -2304,6 +2541,26 @@
           "kind": "file"
         },
         {
+          "path": "pyspedas/projects/mms/mms_find_perigee_times.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/projects/mms/tests/test_mms_perigee.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/projects/mms/tests/test_mms_remove_old_files.py",
+          "kind": "file"
+        },
+        {
+          "path": ".github/workflows/quick_tests.yml",
+          "kind": "file"
+        },
+        {
+          "path": ".github/workflows/full_coverage.yml",
+          "kind": "file"
+        },
+        {
           "path": "pyspedas/projects/mms/mms_events.py",
           "kind": "file"
         },
@@ -2341,6 +2598,10 @@
         },
         {
           "path": "pyspedas/tplot_tools/importers/cdf_to_tplot.py",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -2430,6 +2691,10 @@
         {
           "path": "pyspedas/projects/mms/tests/test_mms_feeps.py",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -2506,6 +2771,10 @@
         {
           "path": "pyspedas/projects/mms/tests/test_mms_fpi.py",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -2572,6 +2841,10 @@
           "kind": "file"
         },
         {
+          "path": "pyspedas/projects/mms/config.py",
+          "kind": "file"
+        },
+        {
           "path": "pyspedas/projects/mms/particles/moka_mms_clean_data.py",
           "kind": "file"
         },
@@ -2609,6 +2882,10 @@
         },
         {
           "path": "pyspedas/projects/mms/tests/test_mms_slice2d.py",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -2706,6 +2983,10 @@
         {
           "path": ".github/workflows/quick_tests.yml",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -2785,6 +3066,10 @@
         },
         {
           "path": ".github/workflows/quick_tests.yml",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -2886,6 +3171,10 @@
         {
           "path": ".github/workflows/quick_tests.yml",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -2937,6 +3226,10 @@
         },
         {
           "path": ".github/workflows/full_coverage.yml",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -3006,6 +3299,10 @@
         {
           "path": ".github/workflows/full_coverage.yml",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -3065,6 +3362,10 @@
         },
         {
           "path": ".github/workflows/full_coverage.yml",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -3154,6 +3455,10 @@
         {
           "path": ".github/workflows/quick_tests.yml",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -3187,6 +3492,18 @@
           "kind": "file"
         },
         {
+          "path": "pyspedas/projects/themis/ground/gmag.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/projects/themis/tests/test_themis_versions.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/projects/themis/tests/test_themis_s3.py",
+          "kind": "file"
+        },
+        {
           "path": "pyspedas/projects/themis/load.py",
           "kind": "file"
         },
@@ -3216,6 +3533,10 @@
         },
         {
           "path": "pyspedas/tplot_tools/importers/cdf_to_tplot.py",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -3316,6 +3637,10 @@
         },
         {
           "path": "pyspedas/projects/themis/tests/test_themis_cal_fit.py",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -3421,6 +3746,10 @@
         {
           "path": "pyspedas/projects/themis/tests/test_themis_lunar_cotrans.py",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -3501,6 +3830,10 @@
         {
           "path": ".github/workflows/quick_tests.yml",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -3572,6 +3905,10 @@
         },
         {
           "path": ".github/workflows/full_coverage.yml",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -3737,6 +4074,10 @@
         {
           "path": "pyspedas/utilities/tests/test_utilities_time.py",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -3807,6 +4148,18 @@
           "kind": "file"
         },
         {
+          "path": "pyspedas/tplot_tools/options.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/cotrans_tools/cartesian2geodeticpolar.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/cotrans_tools/geodetic_correction.py",
+          "kind": "file"
+        },
+        {
           "path": "pyspedas/tplot_tools/MPLPlotter/plot_tests",
           "kind": "folder"
         },
@@ -3848,6 +4201,10 @@
         },
         {
           "path": ".github/workflows/quick_tests.yml",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -3904,6 +4261,10 @@
         },
         {
           "path": "pyspedas/projects/maven/maven_load.py",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]
@@ -4069,6 +4430,10 @@
         {
           "path": "pyspedas/analysis/tests/test_analysis.py",
           "kind": "file"
+        },
+        {
+          "path": "RULES.md",
+          "kind": "file"
         }
       ]
     },
@@ -4084,6 +4449,18 @@
         },
         {
           "path": "pyspedas/utilities/download.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/utilities/last_version_per_identity.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/utilities/tests/test_last_version_per_identity.py",
+          "kind": "file"
+        },
+        {
+          "path": "pyspedas/utilities/tests/test_utilities_download.py",
           "kind": "file"
         },
         {
@@ -4219,7 +4596,19 @@
           "kind": "file"
         },
         {
+          "path": ".github/workflows/full_coverage.yml",
+          "kind": "file"
+        },
+        {
+          "path": "docs/source/utilities.rst",
+          "kind": "file"
+        },
+        {
           "path": ".github/workflows/zenodo_draft.yml",
+          "kind": "file"
+        },
+        {
+          "path": "RULES.md",
           "kind": "file"
         }
       ]

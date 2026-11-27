@@ -24,6 +24,7 @@ related_files:
   - pyspedas/projects/themis/tests/test_themis_spinmodel.py
   - pyspedas/projects/themis/tests/test_themis_autoload_support.py
   - pyspedas/projects/themis/tests/test_themis_lunar_cotrans.py
+  - RULES.md
 maintenance: |
   Update when state() changes what it builds from the support variables, when the spin
   model registry or its correction levels change, or when autoload_support() gains a
@@ -31,6 +32,9 @@ maintenance: |
 ---
 
 # THEMIS state and support data
+
+Every change here follows `RULES.md` at the repository root. Read it before
+you change code here.
 
 Orbit, attitude and ephemeris loaders for THEMIS/ARTEMIS, and the support machinery the
 coordinate transforms and eclipse corrections depend on: the spin model, spin axis
@@ -88,11 +92,13 @@ Missing or short coverage calls `state(get_support_data=True)` or `slp()` for th
   unsuffixed names (`thc_spinras_corrected`, `slp_sun_pos`), so state or SLP data loaded
   with a `suffix` is not found and gets reloaded.
 - STATE files: without `version`, Berkeley's unversioned link `th?_l1_state_YYYYMMDD.cdf`
-  is loaded; with `version`, or when the remote is SPDF, the versioned `v??` name is used.
+  is loaded; with `version`, or when `remote_data_layout` is `spdf`, the versioned
+  `v??` name is used.
 - `slp()` sets GEI coordinates on every variable except the light-time (`ltime`) ones.
 - `ssc()` reads monthly files and `ssc_pre()` yearly files from
-  `https://cdaweb.gsfc.nasa.gov/pub/data/themis/`, whatever `CONFIG['remote_data_dir']`
-  says. Both default to `time_clip=True`.
+  `CONFIG['ssc_remote_data_dir']`, defaulting to
+  `https://cdaweb.gsfc.nasa.gov/pub/data/themis/`, independently of the main data
+  source. Both default to `time_clip=True`.
 
 ## Tests
 

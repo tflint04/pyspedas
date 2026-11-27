@@ -3,6 +3,121 @@ Arase (ERG)
 The routines in this module can be used to load data from the Arase mission, as well as several other ground-based datasets made available by
 the ERG Science Center: https://ergsc.isee.nagoya-u.jp
 
+Provider shortcuts
+------------------
+
+.. warning::
+
+   **Experimental source-routing API.** The provider setters/getters and new
+   source-selection configuration interfaces have not been finalized. Their
+   parameters, return values and behavior may change, or these features may be
+   removed, between releases without the standard deprecation period.
+   Please share feedback on configuration names, source selection and cache
+   behavior through the `PySPEDAS issue tracker
+   <https://github.com/spedas/pyspedas/issues>`_ to help shape the stable API.
+
+Setters update in-memory ``CONFIG`` settings for the current session, log the
+result at INFO level, and perform no network requests. Tags are case-sensitive.
+An unsupported tag raises ``ValueError`` listing valid choices before any settings
+change. Only the selected family's settings are updated.
+
+Each setter has a matching ``get_..._source()`` function. Getters match the current
+relevant configuration exactly, including direct ``CONFIG`` edits, and return a
+provider tag or ``None`` for custom or incomplete settings. Direct URLs remain
+supported. Setters do not save preferences; persistence remains an explicit step
+through the existing preferences API.
+
+.. list-table:: Supported presets
+   :header-rows: 1
+
+   * - Data family
+     - Setter
+     - Supported tags
+   * - Satellite
+     - ``set_satellite_source(source_tag)``
+     - ``ergsc``, ``jaxa``, ``spdf``, ``heliocloud``
+   * - ASCII attitude
+     - ``set_attitude_source(source_tag)``
+     - ``ergsc``, ``jaxa``, ``spdf``
+   * - Ground
+     - ``set_ground_source(source_tag)``
+     - ``ergsc``
+
+.. code-block:: python
+
+    from pyspedas.projects.erg import config
+
+    config.set_satellite_source('heliocloud')
+    config.set_attitude_source('spdf')
+    config.set_ground_source('ergsc')
+    print(config.get_satellite_source())  # heliocloud
+
+JAXA satellite and ASCII attitude presets use
+``https://data.darts.isas.jaxa.jp/pub/erg/`` with the ``ergsc`` layout.
+Select both with ``config.set_satellite_source('jaxa')`` and
+``config.set_attitude_source('jaxa')``. Ground data keep their independent ERG-SC
+source. ``jaxa`` is a provider tag, not a layout name.
+
+Heliocloud uses the ``spdf`` satellite layout. Attitude and ground sources
+are selected independently from their supported providers.
+
+.. autofunction:: pyspedas.projects.erg.config.set_satellite_source
+
+.. autofunction:: pyspedas.projects.erg.config.get_satellite_source
+
+.. autofunction:: pyspedas.projects.erg.config.set_attitude_source
+
+.. autofunction:: pyspedas.projects.erg.config.get_attitude_source
+
+.. autofunction:: pyspedas.projects.erg.config.set_ground_source
+
+.. autofunction:: pyspedas.projects.erg.config.get_ground_source
+
+Data sources and caching
+------------------------
+
+Satellite science, ASCII attitude, and ground data use independent configuration
+pairs: ``satellite_remote_data_dir`` / ``satellite_remote_data_layout``,
+``att_remote_data_dir`` / ``att_remote_data_layout``, and
+``ground_remote_data_dir`` / ``ground_remote_data_layout``. All default to ERG-SC.
+Satellite and attitude layouts accept ``ergsc`` or ``spdf``; ground supports
+``ergsc``. Set layouts explicitly, including for custom mirrors.
+
+For heliocloud satellite data, SPDF attitude, and ERG-SC ground data:
+
+.. code-block:: python
+
+    from pyspedas.projects.erg.config import CONFIG
+
+    CONFIG.update({
+        'satellite_remote_data_dir': 's3://gov-nasa-hdrl-data1/spdf/cdaweb/data/erg/',
+        'satellite_remote_data_layout': 'spdf',
+        'att_remote_data_dir': 'https://spdf.gsfc.nasa.gov/pub/data/arase/',
+        'att_remote_data_layout': 'spdf',
+        'ground_remote_data_dir': 'https://ergsc.isee.nagoya-u.ac.jp/data/ergsc/ground/',
+        'ground_remote_data_layout': 'ergsc',
+    })
+
+The satellite and attitude URLs point to the mission root, with ``att/txt/``
+beneath it for attitude. Heliocloud uses the ``spdf`` layout but does not supply
+ASCII attitude files. Automatic attitude loads during coordinate transforms use
+the separately configured attitude source. Each family uses only its configured
+source, with no automatic fallback.
+
+Cache paths follow the selected server layout beneath ``local_data_dir``.
+Switching layouts can create separate copies; existing files are not moved.
+``no_download=True`` reads the cache without network access.
+
+All six settings accept stored preferences under ``[projects.erg]`` and matching
+environment variables, for example ``ERG_ATT_REMOTE_DATA_DIR`` and
+``ERG_ATT_REMOTE_DATA_LAYOUT``. Environment variables override preferences.
+The common-root ``remote_data_dir`` and ``ERG_REMOTE_DATA_DIR`` settings are
+deprecated compatibility settings that still derive ERG-SC family URLs and log
+a warning. Explicit family preferences override the legacy preference; family
+environment variables override the legacy environment variable. Legacy settings
+do not select layouts. Existing SPDF/S3 configurations must specify ``spdf``
+layout explicitly and configure attitude independently.
+
 Attitude Data
 -------------
 .. autofunction:: pyspedas.projects.erg.att

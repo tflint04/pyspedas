@@ -2,6 +2,143 @@
 ## Magnetospheric Multiscale (MMS) Mission
 The routines in this module can be used to load data from the Magnetospheric Multiscale (MMS) mission. 
 
+### Provider shortcuts
+
+Setters update in-memory `CONFIG` settings for the current session, log the new
+settings at INFO level, and make no network requests. Tags are case-sensitive.
+Unsupported tags raise `ValueError` with the valid choices before changing any
+settings. Other data families and cache/offline settings are unaffected.
+
+Each setter has a corresponding `get_..._source()` function. Getters match the
+current relevant URL/layout or access settings exactly, including changes made
+directly to `CONFIG`. They return the provider tag, or `None` for custom or
+incomplete settings. Direct URL configuration remains supported. Setters do not
+save preferences; use the existing preferences API explicitly to persist them.
+
+| Data family | Setter | Supported tags |
+| --- | --- | --- |
+| Main science data/access method | `set_data_source(source_tag)` | `sdc`, `spdf`, `heliocloud` |
+| Independent SDC support service | `set_sdc_source(source_tag)` | `sdc` |
+
+```python
+from pyspedas.projects.mms import config
+
+config.set_data_source('heliocloud')
+print(config.get_data_source())  # heliocloud
+print(config.get_sdc_source())   # sdc, with the default support-service URL
+config.set_data_source('sdc')
+```
+
+The main `sdc` preset sets API access and the canonical SDC URL, retaining
+the inactive archive URL. `spdf` and `heliocloud` set archive access and their
+archive URL, retaining the independent SDC support URL. `set_sdc_source('sdc')`
+resets only that support URL and does not change the main access method.
+`get_data_source()` ignores the inactive archive URL in SDC mode and the
+independent support URL in archive mode. A custom active-source URL returns
+`None`. SDC-only products and the existing `spdf=True` override retain their
+previous routing rules.
+
+### Data sources
+
+> **Experimental source-routing API.** The configuration interface for selecting
+> data sources and layouts is experimental and has not been finalized. Please
+> share feedback on configuration names, source selection and cache behavior
+> through the [PySPEDAS issue tracker](https://github.com/spedas/pyspedas/issues)
+> to help shape the stable API.
+
+MMS separates SDC API access from file-archive access. Defaults preserve existing
+behavior:
+
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| `data_access` | `sdc` | `sdc` API access or `archive` access for supported science products |
+| `remote_data_dir` | `https://spdf.gsfc.nasa.gov/pub/data/mms/` | Archive mission root |
+| `sdc_data_dir` | `https://lasp.colorado.edu/mms/sdc/` | Root for SDC services, authentication, and SDC-only products |
+
+The existing `spdf` keyword remains supported for Python and IDL compatibility.
+`spdf=True` selects the configured archive for archive-capable products;
+`spdf=False` (including its default) follows `data_access`. With the default
+configuration, `spdf=True` still means SPDF and ordinary calls still use SDC.
+Changing the archive URL does not change the SDC URL. There is no hostname-based
+routing and no automatic retry against SDC after an archive request fails.
+
+For heliocloud science data while retaining SDC-only products:
+
+```python
+import pyspedas
+from pyspedas.projects.mms.config import CONFIG
+
+CONFIG.update({
+    'data_access': 'archive',
+    'remote_data_dir': 's3://gov-nasa-hdrl-data1/spdf/cdaweb/data/mms/',
+    'sdc_data_dir': 'https://lasp.colorado.edu/mms/sdc/',
+})
+pyspedas.projects.mms.fgm(trange=['2015-10-16', '2015-10-17'])
+```
+
+SPDF and heliocloud use the same archive path templates, so there is no separate
+layout setting. Archive URLs point to the directory containing `mms1/` through
+`mms4/`. Cache paths follow the selected access implementation: archive burst
+paths use year/month, while SDC science burst caches include a day directory.
+Existing files are not moved; existing local-cache and read-only mirror searches
+remain available.
+
+Archive path templates are implemented for FGM, ASPOC, EDI, FPI, EIS, FEEPS,
+HPCA, MEC CDFs, SCM, DSP, and EDP. FSM, SITL/trigger levels, and restricted FEEPS
+L1b requests use SDC directly. Requests combining archive-capable and SDC-only
+levels use SDC for the whole request. This routing describes supported product
+types, not guaranteed archive coverage for every date, level, or descriptor.
+Missing archive data do not cause a switch to SDC.
+
+ASCII ancillary state/attitude, tetrahedron quality factors, burst/fast/SROI
+interval services, the DES photoelectron model, and SDC cache-cleanup queries
+always use `sdc_data_dir`, independently of `data_access` or `spdf`. SDC endpoint
+paths retain their existing `public/` and authenticated `sitl/` conventions.
+The SDC URL must be an SDC service root, not a static archive URL.
+
+The archive loader honors `no_update`, `no_download`, `download_only`, `notplot`,
+`available`, prefix/suffix, and the existing CDF version filters. `available=True`
+lists remote filenames without downloading CDF contents; in offline mode it
+lists matching cached filenames. `notplot=True` returns data dictionaries,
+including when several probes or products are requested.
+
+Archive requests retain each product/timestamp identity and select its
+lexicographically last CDF version, including when heliocloud stores multiple
+versions. Explicit CDF version filters run before this selection; `latest_version`
+and `major_version` keep their existing interval-wide meaning. Available-only
+listings and offline cache results use the same per-identity selection. Version
+ordering is lexical, so unpadded versions such as v2.9.0 sort after v2.10.0.
+
+The historical `mms_load_data_spdf` helper remains as a compatibility wrapper around
+`mms_load_data_archive`; importing it no longer overwrites the configured URL.
+
+All three settings support stored preferences under `[projects.mms]` and matching
+environment overrides: `MMS_DATA_ACCESS`, `MMS_REMOTE_DATA_DIR`, and
+`MMS_SDC_DATA_DIR`. Environment variables take precedence over stored preferences.
+
+### Cleaning the local data cache
+
+`pyspedas.projects.mms.mms_remove_old_files()` finds local MMS CDF files that
+are no longer listed by the Science Data Center (SDC). It requires internet
+access and defaults to a dry run:
+
+```python
+from pyspedas.projects.mms import mms_remove_old_files
+
+selection = dict(trange=['2015-12-15', '2015-12-16'], probes='1', instruments='fgm')
+preview = mms_remove_old_files(**selection)
+print(preview['files'], preview['total_size'])  # paths and bytes to remove
+
+# After reviewing the preview, explicitly request deletion:
+result = mms_remove_old_files(**selection, dry_run=False)
+```
+
+Each call checks the SDC again. Server errors or incomplete responses abort
+before deletion. Public access checks only L2 files; other levels require
+authenticated product visibility and are otherwise retained with a warning.
+The routine checks regular files in the standard local MMS directory layout;
+symbolic links, the read-only mirror, and cloud paths are excluded.
+
 ### Instruments
 - Fluxgate Magnetometer (FGM)
 - Search-coil Magnetometer (SCM)

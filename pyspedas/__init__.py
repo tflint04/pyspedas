@@ -112,7 +112,12 @@ from .tplot_tools import cdf_to_tplot
 from .tplot_tools import netcdf_to_tplot
 from .tplot_tools import tplot_ascii
 
-
+try:
+    from .tplot_tools import tplot_map, convert_coords_to_geod_lonlat_list
+except (ImportError,ModuleNotFoundError):
+    # skip import of tplot_map
+    tplot_map = None
+    convert_coords_to_geod_lonlat_list = None
 
 from .analysis.avg_data import avg_data
 from .analysis.deriv_data import deriv_data
@@ -150,6 +155,9 @@ from .cotrans_tools.minvar_matrix_make import minvar_matrix_make
 from .cotrans_tools.quaternions import qtom, qconj, qdotp, qmult, qnorm, qslerp, qcompose, qvalidate, qdecompose, mtoq, qnormalize
 from .cotrans_tools.tvector_rotate import tvector_rotate
 from .cotrans_tools.xyz_to_polar import xyz_to_polar
+from .cotrans_tools.geodetic_correction import geodetic_correction
+from .cotrans_tools.cartesian2geodeticpolar import cartesian2geodeticpolar
+
 
 from .geopack import get_tsy_params
 from .geopack.get_w_params import get_w
@@ -201,7 +209,8 @@ from .projects.mms import mms_load_mec, mms_load_fgm, mms_load_scm, mms_load_edi
     mms_load_edp, mms_load_eis, mms_load_feeps, \
     mms_load_hpca, mms_load_fpi, mms_load_aspoc, \
     mms_load_dsp, mms_load_fsm, mms_load_state, \
-    mms_qcotrans, mms_cotrans_lmn, mms_cotrans_qrotate, mms_cotrans_qtransformer
+    mms_qcotrans, mms_cotrans_lmn, mms_cotrans_qrotate, mms_cotrans_qtransformer, mms_remove_old_files
+from .projects.mms import mms_find_perigee_times
 from .projects.mms.feeps_tools.mms_feeps_pad import mms_feeps_pad
 from .projects.mms.feeps_tools.mms_feeps_gpd import mms_feeps_gpd
 from .projects.mms.eis_tools.mms_eis_pad import mms_eis_pad

@@ -279,6 +279,124 @@ The workflow does not retry failures automatically. Investigate code or assertio
 failures rather than treating them as server outages. Once all shards succeed,
 the workflow combines their coverage data and uploads the report to Coveralls.
 
+Breaking changes and deprecations
+---------------------------------
+
+Many people run PySPEDAS from scripts, notebooks and processing software that
+the developers never see. Changes that can break their use of a released stable
+API need time to migrate. The complete rules and a worked example are in
+`RULES.md <https://github.com/spedas/pyspedas/blob/master/RULES.md>`__.
+
+Release status and API stability
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For this policy, "released" means included in a PySPEDAS release published to
+production PyPI (``pypi.org``). A merge to ``master``, a development branch, a
+GitHub tag or a TestPyPI upload alone does not qualify.
+
+.. list-table:: API stability and deprecation
+   :header-rows: 1
+   :widths: 40 60
+
+   * - API status
+     - Deprecation policy
+   * - New API not yet released on production PyPI
+     - Experimental by default; may change or be removed without the standard
+       deprecation period.
+   * - Released API explicitly marked experimental before its first release
+     - May change or be removed between releases without the standard
+       deprecation period or a major release.
+   * - Released API without an experimental designation
+     - Standard deprecation protection applies.
+
+Apply the status to the actual routine, parameter, configuration setting or
+optional behavior. An unreleased addition does not make the rest of a stable
+routine experimental. Editing a previously released contract on ``master`` does
+not remove its protection, and a stable released API cannot be relabeled
+experimental to bypass deprecation.
+
+When assessing a change, check published distributions and release records for
+the affected API and any experimental designation. Do not infer release status
+from ``master`` or Git tags alone. Ask a maintainer if the status or scope
+remains unclear.
+
+Marking an API experimental
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+To retain experimental status after release, place this standard warning near
+the beginning of the function's docstring, after its summary and before
+Parameters. Include the designation and scope in its user guide and release
+notes before its first production PyPI release:
+
+.. code-block:: python
+
+    def new_feature(data):
+        """Perform the requested analysis.
+
+        .. warning::
+
+            Experimental API. Parameters, return values, and behavior may
+            change, or this feature may be removed, between releases without
+            the standard deprecation period.
+
+        Parameters
+        ----------
+        data : array-like
+            Input data.
+        """
+
+The warning is visible through Python's ``help()`` and renders prominently in
+Sphinx. If only one parameter or optional behavior is experimental, name it in
+the warning and its parameter documentation. For a setting or feature without a
+function docstring, use an equivalent prominent notice in its public reference
+documentation. Unreleased features need no explicit label unless they will
+remain experimental when published. No runtime warning or decorator is required.
+
+Experimental API changes still require appropriate tests, updated documentation
+and a description in the pull request and the release notes when published.
+When the feature becomes stable, remove its experimental labels and announce
+the transition in the release notes. Standard protection begins with that
+production PyPI release, rather than with the documentation change on ``master``.
+
+Deprecating a released stable API
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This covers removing or renaming a user-facing routine, configuration parameter
+or parameter; removing a previously valid parameter value; changing a parameter's
+interpretation or a routine's behavior incompatibly; and dependency changes that
+prevent installation on a supported platform or Python version. Internal helpers
+and fixes for clearly undesirable behavior are not covered.
+
+During a transition period of at least several months, the old construct keeps
+working, logs a warning (``logging.warning``) containing "deprecated" that names
+the replacement, is exercised by CI tests that check the warning, and is marked
+deprecated in its docstring. It can be removed only in a major release, for
+example PySPEDAS 2.x to 3.0. If a migration guide is maintained for that release,
+include the change there. List breaking changes and deprecations in the pull
+request description. Ask the developer team if applicability remains unclear.
+
+Porting, clarity and dependencies
+---------------------------------
+
+When a feature has a counterpart in IDL SPEDAS, give the PySPEDAS version a
+similar interface, and have its documentation name the IDL equivalent and call
+out any differences.  Parameter names follow established PySPEDAS conventions
+where they apply, and the IDL names otherwise.  New tools ported from IDL SPEDAS
+have tests that compare their results, within reasonable tolerances, with IDL
+output stored in the `spedas/test_data <https://github.com/spedas/test_data>`__
+repository.
+
+For all but the most processing-intensive tasks, prefer clarity and simplicity
+to efficiency: the code should be understandable to users who may not have
+extensive computer science backgrounds.  Consider extending an existing routine
+instead of writing a new tool, if that does not make it excessively complicated.
+
+Before adding a dependency, check that it is actively maintained, supports the
+same platforms and Python versions as PySPEDAS, and is easily installed with
+pip.  If only a small subset of users is likely to need it, consider making it
+an optional extra.  The full guidance is in
+`RULES.md <https://github.com/spedas/pyspedas/blob/master/RULES.md>`__.
+
 Submitting a pull request
 -------------------------
 
@@ -294,6 +412,13 @@ Before requesting review:
 #. Register new test modules in the appropriate CI workflows and shards.
 #. Update docstrings and RST pages for new or changed user-facing functionality,
    build the HTML and inspect the affected pages.
+#. If the change renames, removes or changes the behavior of a user-facing
+   routine, parameter, configuration setting or dependency, follow the rules in
+   `RULES.md <https://github.com/spedas/pyspedas/blob/master/RULES.md>`__ and list
+   each deprecation in the pull request description.
+#. If the change ports a feature from IDL SPEDAS or adds a dependency, follow the
+   matching section of
+   `RULES.md <https://github.com/spedas/pyspedas/blob/master/RULES.md>`__.
 #. Review ``git status`` and the diff. Stage intended new source files, tests,
    documentation pages and images with ``git add``. This includes files created
    by a coding assistant; untracked files will not be included in a commit unless

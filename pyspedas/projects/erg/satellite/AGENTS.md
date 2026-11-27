@@ -2,6 +2,7 @@
 related_files:
   - pyspedas/projects/erg/AGENTS.md
   - pyspedas/projects/erg/__init__.py
+  - pyspedas/projects/erg/config.py
   - pyspedas/projects/erg/satellite/__init__.py
   - pyspedas/projects/erg/satellite/erg/load.py
   - pyspedas/projects/erg/satellite/erg/get_gatt_ror.py
@@ -34,6 +35,7 @@ related_files:
   - pyspedas/particles/spd_part_products/spd_pgs_regrid.py
   - pyspedas/cotrans_tools/cotrans.py
   - pyspedas/projects/erg/tests/test_erg_mepe.py
+  - RULES.md
 maintenance: |
   Update when an instrument wrapper is added or renamed, when a wrapper changes how it
   handles versions, notplot or builds its own variables, or when the cotrans chain or the support
@@ -42,14 +44,20 @@ maintenance: |
 
 # Arase satellite
 
+Every change here follows `RULES.md` at the repository root. Read it before
+you change code here.
+
 Loaders, coordinate transforms and particle products for the Arase (ERG) spacecraft. All
 code is under `erg/`; this folder level only holds that package.
 
 ## Layout
 
-- `erg/load.py`: the shared `load()`, also used by the ground loaders. It selects the
-  separate ground/satellite URL, preserves the existing cache paths, and enables
-  latest-version selection only for wildcard templates.
+- `erg/load.py`: the shared `load()`, also used by the ground loaders. Wrappers pass an explicit
+  family URL/layout using `resolve_source()` from `pyspedas/projects/erg/config.py`.
+  It uses the selected server layout for the local cache and enables
+  latest-version selection only for wildcard templates. JAXA satellite and ASCII
+  attitude presets use `https://data.darts.isas.jaxa.jp/pub/erg/` with the existing
+  `ergsc` layout; no separate JAXA path translation is needed.
 - `erg/get_gatt_ror.py`: gets CDF global attributes for the rules-of-the-road printout.
 - Instrument wrappers, one module each: `erg/att/att.py` (attitude, from text files),
   `erg/mgf/mgf.py` (magnetic field), `erg/orb/orb.py` (orbit), `erg/hep/hep.py`,

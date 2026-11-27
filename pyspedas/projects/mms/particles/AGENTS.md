@@ -14,6 +14,7 @@ related_files:
   - pyspedas/projects/mms/particles/mms_pgs_make_fac.py
   - pyspedas/projects/mms/particles/mms_pgs_split_hpca.py
   - pyspedas/projects/mms/particles/mms_part_des_photoelectrons.py
+  - pyspedas/projects/mms/config.py
   - pyspedas/projects/mms/particles/moka_mms_clean_data.py
   - pyspedas/projects/mms/fpi_tools/mms_get_fpi_dist.py
   - pyspedas/projects/mms/fpi_tools/mms_pad_fpi.py
@@ -24,6 +25,7 @@ related_files:
   - pyspedas/projects/mms/tests/test_mms_part_getspec.py
   - pyspedas/projects/mms/tests/test_mms_getspec_bulkv.py
   - pyspedas/projects/mms/tests/test_mms_slice2d.py
+  - RULES.md
 maintenance: |
   Update when mms_part_getspec() changes which support data it loads or their default
   variable names, when mms_part_products() gains or renames an output, or when the
@@ -31,6 +33,9 @@ maintenance: |
 ---
 
 # MMS particle distribution tools
+
+Every change here follows `RULES.md` at the repository root. Read it before
+you change code here.
 
 Spectrograms, moments and 2D slices from MMS FPI and HPCA 3D distributions. These are the
 MMS front ends to the generic particle code in `pyspedas/particles/`.
@@ -51,7 +56,8 @@ MMS front ends to the generic particle code in `pyspedas/particles/`.
   `mms_pgs_make_fac.py`: spectrum builders and field-aligned rotation matrices.
 - `mms_pgs_split_hpca.py`: splits HPCA elevation bins so dphi equals dtheta.
 - `mms_part_des_photoelectrons.py`: downloads the DES photoelectron model CDF from
-  `https://lasp.colorado.edu/mms/sdc/public/data/models/fpi/`.
+  `public/data/models/fpi/` beneath `CONFIG['sdc_data_dir']` using
+  `sdc_url()` in `pyspedas/projects/mms/config.py`, regardless of archive access.
 - `moka_mms_clean_data.py`: used by `pyspedas/projects/mms/fpi_tools/mms_pad_fpi.py`, not here.
 
 ## How `mms_part_getspec()` works
