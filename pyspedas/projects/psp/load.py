@@ -279,11 +279,11 @@ def load(trange=['2018-11-5', '2018-11-6'],
         pathformat = 'sweap/spc/' + level + '/' + datatype + '/%Y/psp_swp_spc_' + datatype + '_%Y%m%d_' + cdf_version + '.cdf'
     elif instrument == 'spe':
         prefix = user_prefix + 'psp_spe_'
-        pathformat = 'sweap/spe/' + level + '/' + datatype + '/%Y/psp_swp_sp?_*_%Y%m%d_' + cdf_version + '.cdf'
+        pathformat = 'sweap/spe/' + level + '/' + datatype + '/%Y/psp_swp_' + datatype + '*_%Y%m%d_' + cdf_version + '.cdf'
     elif instrument == 'spi':
         if username is None:
             prefix = user_prefix + 'psp_spi_'
-            pathformat = 'sweap/spi/' + level + '/' + datatype + '/%Y/psp_swp_spi_*_%Y%m%d_' + cdf_version + '.cdf'
+            pathformat = 'sweap/spi/' + level + '/' + datatype + '/%Y/psp_swp_' + datatype + '*_%Y%m%d_' + cdf_version + '.cdf'
         else:
             # unpublished data
             prefix = user_prefix + 'psp_spi_'
